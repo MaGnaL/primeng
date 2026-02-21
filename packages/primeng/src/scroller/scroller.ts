@@ -521,10 +521,21 @@ export class Scroller extends BaseComponent implements OnInit, AfterContentInit,
     }
 
     get loadedItems() {
+        console.debug(` Scroller: loadedItems`, this._items, this.d_loading);
         if (this._items && !this.d_loading) {
-            if (this.both) return this._items.slice(this._appendOnly ? 0 : this.first.rows, this.last.rows).map((item) => (this._columns ? item : item.slice(this._appendOnly ? 0 : this.first.cols, this.last.cols)));
-            else if (this.horizontal && this._columns) return this._items;
-            else return this._items.slice(this._appendOnly ? 0 : this.first, this.last);
+            if (this.both) {
+                console.debug(`11`);
+                return this._items.slice(this._appendOnly ? 0 : this.first.rows, this.last.rows).map((item) => (this._columns ? item : item.slice(this._appendOnly ? 0 : this.first.cols, this.last.cols)));
+            } else if (this.horizontal && this._columns) {
+                console.debug(`222`);
+                return this._items;
+            } else {
+                console.debug(`33333 `);
+                console.debug(`this._appendOnly`, this._appendOnly);
+                console.debug(`this.first`, this.first);
+                console.debug(`this.last`, this.last);
+                return this._items.slice(this._appendOnly ? 0 : this.first, this.last);
+            }
         }
 
         return [];
@@ -912,12 +923,14 @@ export class Scroller extends BaseComponent implements OnInit, AfterContentInit,
     }
 
     setSize() {
+        console.debug(`Scroller: setSize()`);
         if (this.elementViewChild?.nativeElement) {
             const parentElement = this.elementViewChild.nativeElement.parentElement.parentElement;
             const width = this._scrollWidth || `${this.elementViewChild.nativeElement.offsetWidth || parentElement.offsetWidth}px`;
             const height = this._scrollHeight || `${this.elementViewChild.nativeElement.offsetHeight || parentElement.offsetHeight}px`;
             const setProp = (_name: string, _value: any) => ((<ElementRef>this.elementViewChild).nativeElement.style[_name] = _value);
 
+            console.debug(`Scroller: setSize() - width: ${width}, height: ${height}`);
             if (this.both || this.horizontal) {
                 setProp('height', height);
                 setProp('width', width);
@@ -1030,7 +1043,12 @@ export class Scroller extends BaseComponent implements OnInit, AfterContentInit,
                 newScrollPos = scrollPos;
             }
         }
-
+console.debug(`Scroller: onScrollPositionChange()`,{
+    first: newFirst,
+    last: newLast,
+    isRangeChanged,
+    scrollPos: newScrollPos
+});
         return {
             first: newFirst,
             last: newLast,
@@ -1149,6 +1167,8 @@ export class Scroller extends BaseComponent implements OnInit, AfterContentInit,
     }
 
     getContentOptions() {
+        console.debug(`Scroller: getContentOptions()`);
+        console.debug(`Scroller: getContentOptions() | this.loadedRows:`, this.loadedRows);
         return {
             contentStyleClass: `p-virtualscroller-content ${this.d_loading ? 'p-virtualscroller-loading' : ''}`,
             items: this.loadedItems,

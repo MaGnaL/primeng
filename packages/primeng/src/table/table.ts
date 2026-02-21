@@ -236,6 +236,7 @@ export class TableService {
                 </ng-container>
 
                 <ng-template #buildInTable let-items let-scrollerOptions="options">
+                    ##
                     <table #table role="table" [ngClass]="cx('table')" [class]="tableStyleClass" [style]="tableStyle" [attr.id]="id + '-table'">
                         <ng-container *ngTemplateOutlet="colGroupTemplate || _colGroupTemplate; context: { $implicit: scrollerOptions.columns }"></ng-container>
                         <thead role="rowgroup" #thead [ngClass]="cx('thead')" [ngStyle]="sx('thead')">
@@ -1501,6 +1502,7 @@ export class Table<RowData = any> extends BaseComponent implements OnInit, After
     private _initialColWidths: number[];
 
     dataToRender(data: any) {
+        console.debug(`Table dataToRender`, data);
         const _data = data || this.processedData;
 
         if (_data && this.paginator) {
@@ -2161,6 +2163,7 @@ export class Table<RowData = any> extends BaseComponent implements OnInit, After
         if (this._selectAll !== null) {
             this.selectAllChange.emit({ originalEvent: event, checked: check });
         } else {
+            console.debug(`calls dataToRender 5`);
             const data = this.selectionPageOnly ? this.dataToRender(this.processedData) : this.processedData;
             let selection = this.selectionPageOnly && this._selection ? this._selection.filter((s: any) => !data.some((d: any) => this.equals(s, d))) : [];
 
@@ -3868,6 +3871,7 @@ export class SelectableRow implements OnInit, OnDestroy {
 
             default:
                 if (event.code === 'KeyA' && (event.metaKey || event.ctrlKey) && this.dt.selectionMode === 'multiple') {
+                    console.debug(`calls dataToRender 3`);
                     const data = this.dt.dataToRender(this.dt.processedData);
                     this.dt.selection = [...data];
                     this.dt.selectRange(event, data.length - 1, true);
@@ -3925,6 +3929,7 @@ export class SelectableRow implements OnInit, OnDestroy {
         lastRow && this.focusRowChange(this.el.nativeElement, lastRow);
 
         if (event.ctrlKey && event.shiftKey) {
+            console.debug(`calls dataToRender 1`);
             const data = this.dt.dataToRender(this.dt.rows);
             const lastSelectableRowIndex = DomHandler.getAttribute(lastRow, 'index');
 
@@ -3941,6 +3946,7 @@ export class SelectableRow implements OnInit, OnDestroy {
         firstRow && this.focusRowChange(this.el.nativeElement, firstRow);
 
         if (event.ctrlKey && event.shiftKey) {
+            console.debug(`calls dataToRender 2`);
             const data = this.dt.dataToRender(this.dt.rows);
             const firstSelectableRowIndex = DomHandler.getAttribute(firstRow, 'index');
 
@@ -3959,6 +3965,7 @@ export class SelectableRow implements OnInit, OnDestroy {
             this.onEnterKey(event);
 
             if (event.shiftKey && this.dt.selection !== null) {
+                console.debug(`calls dataToRender 4`);
                 const data = this.dt.dataToRender(this.dt.rows);
                 let index;
 
@@ -5108,6 +5115,7 @@ export class TableHeaderCheckbox {
         if (this.dt._selectAll !== null) {
             return this.dt._selectAll;
         } else {
+            console.debug(`calls dataToRender 6`);
             const data = this.dt.selectionPageOnly ? this.dt.dataToRender(this.dt.processedData) : this.dt.processedData;
             const val = this.dt.frozenValue ? [...this.dt.frozenValue, ...data] : data;
             const selectableVal = this.dt.rowSelectable ? val.filter((data: any, index: number) => this.dt.rowSelectable({ data, index })) : val;
